@@ -53,7 +53,7 @@ class I0001twoSum {
 
         private fun solution3(nums: IntArray, target: Int): IntArray {
             val map = mutableMapOf<Int, Int>()
-            nums.mapIndexed { index, i -> map[i] = index }
+            val _ = nums.mapIndexed { index, i -> map[i] = index }
 
             nums.forEachIndexed { indexB, value ->
                 map[target - value]?.let { indexA ->

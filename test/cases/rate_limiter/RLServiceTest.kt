@@ -14,7 +14,7 @@ class RLServiceTest {
         val givenUserId = Uuid.generateV4()
         val givenRequest = RLRequest(givenUserId)
 
-        runCatching {
+        val _ = runCatching {
             (1..10).map { givenService.validateRate(givenRequest) }
         }.onFailure {
             fail("Unexpected smoke result: $it")

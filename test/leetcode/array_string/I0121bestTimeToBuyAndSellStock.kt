@@ -54,7 +54,7 @@ class I0121bestTimeToBuyAndSellStock {
         }
 
         fun solutionCommunity(prices: IntArray): Int {
-            prices.foldIndexed(prices[0]) { i, min, n ->
+            val _ = prices.foldIndexed(prices[0]) { i, min, n ->
                 prices[i] = n - min
                 if (n < min) n else min
             }

@@ -49,7 +49,7 @@ class I0909snakesAndLadders {
                     solved = true
                     return //exit when we reach end
                 }
-                dice.onEach {
+                val _ = dice.onEach {
                     roll(num + 1, place + it, visited.plus(place))
                 }
             }
@@ -76,7 +76,7 @@ class I0909snakesAndLadders {
                 val place = if (-1 == arr[start]) start else arr[start] - 1 //snake or ladder
                 if (place == arr.lastIndex) return throws //exit on final step
 
-                dice.onEach { roll ->
+                val _ = dice.onEach { roll ->
                     val target = place + roll
                     if (!toVisit.add(target)) return@onEach // If already visited, skip
                     if (target > arr.lastIndex) return@onEach //out of range

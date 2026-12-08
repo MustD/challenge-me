@@ -36,8 +36,8 @@ class I0200numberOfIslands {
             }
 
             var counter = 0
-            grid.onEachIndexed y@{ y, xA ->
-                xA.onEachIndexed x@{ x, _ ->
+            val _ = grid.onEachIndexed y@{ y, xA ->
+                val _ = xA.onEachIndexed x@{ x, _ ->
                     if (visitedLand.contains(y to x)) return@x
                     if (grid[y][x] == '0') return@x
                     walk(y to x)

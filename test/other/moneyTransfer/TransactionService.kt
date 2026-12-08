@@ -42,8 +42,8 @@ class TransactionService {
         if (fromAccountId == toAccountId) throw IllegalArgumentException("unable to transfer from/to same account")
         val locks = listOf(fromAccountId, toAccountId).sorted().map { lockFor(it) }.onEach { it.lock() }
 
-        runCatching {
-            withdraw(fromAccountId, amount).getOrThrow()
+        val _ = runCatching {
+            val _ = withdraw(fromAccountId, amount).getOrThrow()
             deposit(toAccountId, amount).getOrElse {
                 deposit(fromAccountId, amount)
                 throw it

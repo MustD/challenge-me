@@ -201,7 +201,7 @@ class L09ConcurrentCollections {
         val iterator = list.iterator()
         list.add(999_999)                 // mutate mid-iteration — iterator won't see it, won't throw.
         while (iterator.hasNext()) {
-            iterator.next(); seen++
+            val _ = iterator.next(); seen++
         }
         assertEquals(snapshotSize, seen, "iterator reflects the snapshot from when it was created")
     }

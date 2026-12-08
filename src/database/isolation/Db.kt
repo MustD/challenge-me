@@ -127,8 +127,8 @@ class Session(val name: String, val level: Level) : AutoCloseable {
 
     override fun close() {
         // Roll back anything still open so a failed demo cannot leave locks behind for the next one.
-        runCatching { if (!connection.isClosed) connection.rollback() }
-        runCatching { connection.close() }
+        val _ = runCatching { if (!connection.isClosed) connection.rollback() }
+        val _ = runCatching { connection.close() }
     }
 }
 
@@ -177,7 +177,7 @@ fun <T> retrying(name: String, level: Level, attempts: Int = 5, body: (Session) 
             } catch (e: SQLException) {
                 if (e.sqlState != SQLSTATE_SERIALIZATION_FAILURE && e.sqlState != SQLSTATE_DEADLOCK_DETECTED) throw e
                 s.log("retryable [${e.sqlState}] — attempt ${attempt + 1} of $attempts, starting over")
-                runCatching { s.rollback() }
+                val _ = runCatching { s.rollback() }
             }
         }
     }

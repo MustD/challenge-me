@@ -93,7 +93,7 @@ class L03Deadlock {
         // Thread A locks 1 then 2; Thread B locks 2 then 1 — opposite orders → cycle.
         val a = thread(start = true, name = "transfer-A") {
             startGun.await()
-            runCatching {
+            val _ = runCatching {
                 deadlockingTransfer(
                     acct1,
                     acct2,
@@ -103,7 +103,7 @@ class L03Deadlock {
         }
         val b = thread(start = true, name = "transfer-B") {
             startGun.await()
-            runCatching { deadlockingTransfer(acct2, acct1, 1) }
+            val _ = runCatching { deadlockingTransfer(acct2, acct1, 1) }
         }
 
         startGun.countDown()   // release both at once to maximize the chance they interleave.

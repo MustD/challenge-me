@@ -33,7 +33,6 @@ class I0003longestSubstring {
 
         private fun solution1(s: String): Int {
             if (s.length <= 1) return s.length
-            s.length
             var curMax = 0
             val map: MutableMap<Char, Int> = HashMap()
 

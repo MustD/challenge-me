@@ -28,7 +28,7 @@ class RestaurantServiceTest {
         givenService.addTable(10)
 
         val actual = runCatching { givenService.tableList() }
-        actual.onFailure {
+        val _ = actual.onFailure {
             fail("Err: $it")
         }.map {
             expect(true, "Err: table capacity") { it.all { table -> table.capacity == 10 } }

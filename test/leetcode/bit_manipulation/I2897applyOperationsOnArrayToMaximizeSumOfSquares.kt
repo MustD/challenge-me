@@ -61,7 +61,7 @@ class I2897applyOperationsOnArrayToMaximizeSumOfSquares {
             fun List<Int>.calculation() = takeLast(k).map { it.toLong() }.sumOf { it * it }
 
             var result: MutableList<Int> = nums.toMutableList()
-            nums.indices.map { idx ->
+            val _ = nums.indices.map { idx ->
                 repeat(k) kLoop@{ kIdx ->
                     if (result[idx] == 0) return@map
                     if (result.lastIndex - kIdx < 0) return@kLoop
@@ -88,7 +88,7 @@ class I2897applyOperationsOnArrayToMaximizeSumOfSquares {
             var result: MutableList<Int> = nums.toMutableList()
 
             repeat(k) {
-                result.indices.map { idx ->
+                val _ = result.indices.map { idx ->
                     if (idx + 1 > result.lastIndex) return@map
                     result = result.operation(idx, idx + 1)
                 }

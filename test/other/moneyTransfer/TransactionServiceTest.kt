@@ -32,7 +32,7 @@ class TransactionServiceTest {
         givenService.createAccount(givenId, 0.toBigDecimal())
         val result = givenService.createAccount(givenId, 0.toBigDecimal())
 
-        assertThrows<IllegalStateException> { result.getOrThrow() }
+        assertThrows<IllegalStateException> { val _ = result.getOrThrow() }
     }
 
     @Test
@@ -59,7 +59,7 @@ class TransactionServiceTest {
         val givenId = Uuid.generateV4().also { service.createAccount(it, 120.toBigDecimal()) }
 
         val result = service.withdraw(givenId, 200.toBigDecimal())
-        assertThrows<IllegalStateException> { result.getOrThrow() }
+        assertThrows<IllegalStateException> { val _ = result.getOrThrow() }
     }
 
     @Test
