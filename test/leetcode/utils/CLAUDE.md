@@ -41,7 +41,8 @@ A `Handler` is `(fromString, equals?)`:
 1. Decide the registry: generic → `register(typeOf<…>())`; plain class → `register(KClass)`.
 2. Write the parser in `ArrayUtils.kt` (for array/list shapes) or as a `String.toX()` extension next to the data type
    (for node types). Reuse `arraySplit()` / `array2arraySplit()` — they already handle the `"[]"` empty-vs-single-empty-
-   string edge case. Don't hand-roll bracket stripping.
+   string edge case, in both the outer list and each 2D row (`[[]]` → one empty row, `[[""]]` → one row holding `""`).
+   Don't hand-roll bracket stripping.
 3. Provide an `equals` whenever default `==` is wrong:
     - **Arrays** (`IntArray`, `DoubleArray`, `Array<IntArray>`, `Array<CharArray>`, `Array<String>`): compare by
       `.toList()` / `.map { it.toList() }`. Array `==` is reference equality — without this every case fails.

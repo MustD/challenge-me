@@ -1,8 +1,5 @@
 package leetcode.utils
 
-import leetcode.utils.ArrayUtils.arraySplit
-import leetcode.utils.ArrayUtils.stripStructuralWhitespace
-
 
 /**
  * A utility object that provides helper functions to manipulate and transform arrays or list-like string representations.
@@ -75,6 +72,9 @@ object ArrayUtils {
      *   holding a single empty string. After bracket-stripping, an empty row collapses to "" between
      *   the "],[" delimiters; splitting "" on "," would wrongly produce `[""]`, so it is special-cased
      *   to `emptyList()`. This lets subsets-style answers that include the empty set parse correctly.
+     * - A row holding a single empty string (e.g. the `[""]` in `[[""]]`) stays `[""]`, distinct from an
+     *   empty row. Quotes are therefore stripped per row *after* the empty-row check — stripping them first
+     *   would collapse `[""]` to `[]`.
      *
      * @receiver A string representing a 2D array-like structure.
      * @return A nested list of strings representing the parsed elements from the 2D array.
@@ -83,8 +83,8 @@ object ArrayUtils {
         val cleaned = stripStructuralWhitespace()
         if (cleaned.isEmpty()) return@run emptyList<List<String>>()
         if (cleaned == "[]") return@run listOf<List<String>>()
-        cleaned.replace("\"", "").replace("[[", "").replace("]]", "").split("],[")
-            .map { if (it.isEmpty()) emptyList() else it.split(",") }
+        cleaned.replace("[[", "").replace("]]", "").split("],[")
+            .map { if (it.isEmpty()) emptyList() else it.replace("\"", "").split(",") }
     }
 
     /**

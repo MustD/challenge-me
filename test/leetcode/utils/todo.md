@@ -69,7 +69,10 @@ org.opentest4j.AssertionFailedError: solution[1] case[1] failed ==> expected: <n
    **DONE** — `array2arraySplit()` now maps an empty row (the `""` left between `],[` delimiters) to `emptyList()`
    instead of `[""]`, so `"[[],[1]]"` → `[[], [1]]`. Covers leading/trailing/multiple empty inner lists, `"[[]]"`,
    and subsets-style answers that include the empty set. Tests: `ListOfIntListsConverterTest`. Also benefits
-   `toIntArray2D` / `toCharArray2D`, which previously crashed on empty rows too.
+   `toIntArray2D` / `toCharArray2D`, which previously crashed on empty rows too. Follow-up: quotes are now stripped per
+   row *after*
+   the empty-row check, so a row holding one empty string (`[[""]]`, e.g. problem 49) stays `[""]` instead of
+   collapsing to `[]`. Tests: `ListOfStringListsConverterTest`.
 
    ```kotlin
    "[1,2]" expectsAnyOrder "[[],[1],[2],[1,2]]"   // subsets including the empty set

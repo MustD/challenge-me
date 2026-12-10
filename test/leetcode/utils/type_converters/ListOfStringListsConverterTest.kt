@@ -4,6 +4,7 @@ import leetcode.utils.TypeConverters
 import kotlin.reflect.typeOf
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 @Suppress("UNCHECKED_CAST")
@@ -35,4 +36,23 @@ class ListOfStringListsConverterTest {
                 typeOf<List<List<String>>>()
             )
         )
+
+    @Test
+    fun `row holding an empty string stays distinct from an empty row`() {
+        val type = typeOf<List<List<String>>>()
+        assertEquals(listOf(listOf("")), TypeConverters.convert("""[[""]]""", type))
+        assertEquals(listOf(emptyList<String>()), TypeConverters.convert("""[[]]""", type))
+        assertEquals(
+            listOf(emptyList(), listOf(""), listOf("", "a")),
+            TypeConverters.convert("""[[],[""],["","a"]]""", type)
+        )
+    }
+
+    @Test
+    fun `equal - result with an empty-string row matches its string form, in any order too`() {
+        val type = typeOf<List<List<String>>>()
+        assertTrue(TypeConverters.equal(listOf(listOf("")), """[[""]]""", type))
+        assertTrue(TypeConverters.equal(listOf(listOf("")), """[[""]]""", type, anyOrder = true))
+        assertFalse(TypeConverters.equal(listOf(emptyList<String>()), """[[""]]""", type))
+    }
 }
