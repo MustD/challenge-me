@@ -227,13 +227,21 @@ Usually this is done by the `lt-*` skills (`.claude/skills/lt-*`), which cover a
 ```
 Solo:         /lt-init N → /lt-stat start N → solve → [/lt-ref N] → /lt-check N → /lt-stat stop N → /lt-close N
 Interviewing: /lt-init N → /lt-ref N → stays open → later: /lt-stat start N → solve → … → /lt-close N
+Wizard:       /lt N — runs the solo flow in one conversation, asking at each step (flow: skills/lt-skills.drawio)
 ```
+
+- `/lt N` calls the other skills in order, waits for the user (done / gave up / pause), runs `/lt-ref` on giving up,
+  auto-fills the stat-comment's `analysis` / `implementation` times, and always adds a reference before
+  `/lt-close`. Cancel or pause ends it with all artifacts left as they are; there is no resume — continue with the
+  single skills. If task N is already open it offers only cancel / replace (replace deletes the file).
 
 - An **open task** is an untracked file in the root `test/leetcode/` with `package leetcode`; a **closed task** lives
   in `test/leetcode/<category>/`. Only root files are targets; only `/lt-close` touches closed copies (it deletes them).
 - `/lt-init` scaffolds (statement + official examples + `TODO()` stub), `/lt-ref` adds a taught `referenceSolution`,
   `/lt-check` adds edge cases and an `(lt-check)` analysis KDoc, `/lt-close` files the task into a category.
-  `/lt-ref` and `/lt-check` accept no `N` when exactly one root task exists.
+  `/lt-ref`, `/lt-check`, `/lt-stat` and `/lt-close` accept no `N`: then `/lt-issue-discovery` (script
+  `.claude/skills/lt-issue-discovery/discover.py`) picks the open task whose status fits that skill and asks
+  if several fit. `/lt-init` and `/lt` always need `N`.
 - `/lt-stat start|stop` is opt-in timing: a `// lt-stat { … }` comment above the attempt's function while it runs,
   then one JSON line per attempt in `.stats/leetcode.jsonl` (gitignored, no backup).
 - None of the skills stage or commit, and none reveal difficulty, tags or category before `/lt-stat stop`.

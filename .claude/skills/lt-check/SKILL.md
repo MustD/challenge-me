@@ -1,7 +1,7 @@
 ---
 context: fork
 name: lt-check
-description: Validate and analyze a solution the user has written for an open LeetCode task in this repo. Re-wires commented-out user functions, adds the edge/boundary cases needed to really check it, runs the tests, then analyzes the user's actual implementation — complexity, correctness, alternatives, parallelism, real-world use — as an (lt-check) KDoc directly above their function. Invoke as /lt-check [N] (e.g. /lt-check 3333); with no N it uses the only open task in test/leetcode/.
+description: Validate and analyze a solution the user has written for an open LeetCode task in this repo. Re-wires commented-out user functions, adds the edge/boundary cases needed to really check it, runs the tests, then analyzes the user's actual implementation — complexity, correctness, alternatives, parallelism, real-world use — as an (lt-check) KDoc directly above their function. Invoke as /lt-check [N] (e.g. /lt-check 3333); with no N it picks the open task that fits (lt-issue-discovery) and asks if several do.
 argument-hint: "[N]"
 ---
 
@@ -33,8 +33,8 @@ Part of the `lt-*` set: `/lt-init` → `/lt-stat start` → solve → [`/lt-ref`
 - **`N` given** → zero-pad to 4 digits and look for `test/leetcode/I####*.kt` (`find test/leetcode -maxdepth 1 -name
   'I####*.kt'`). If none, **stop with an error**: there is no open task for N (suggest `/lt-init N`). Do not fall back
   to a closed copy.
-- **No `N`** → list root `I[0-9][0-9][0-9][0-9]*.kt` files. Exactly one → that is the target. Zero or several → **stop
-  with an error** and list the candidates (or say there are none); ask the user to pass N.
+- **No `N`** → pick the task with `lt-issue-discovery`: follow its *Picking a task* steps
+  (`.claude/skills/lt-issue-discovery/SKILL.md`) with `--for lt-check`.
 - Save a backup in the scratchpad directory (`cp <file> <scratchpad>/<name>.orig`).
 
 ### 2. Re-wire commented-out user functions

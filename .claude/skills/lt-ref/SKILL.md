@@ -1,7 +1,7 @@
 ---
 context: fork
 name: lt-ref
-description: Get unstuck on an open LeetCode task in this repo. Writes teaching material (restatement, pattern, intuition, core concepts, approach, complexity, pitfalls) and a verified referenceSolution into the task file, wired into check(...) next to the user's own functions. Never comments on the user's code. Invoke as /lt-ref [N] (e.g. /lt-ref 123); with no N it uses the only open task in test/leetcode/.
+description: Get unstuck on an open LeetCode task in this repo. Writes teaching material (restatement, pattern, intuition, core concepts, approach, complexity, pitfalls) and a verified referenceSolution into the task file, wired into check(...) next to the user's own functions. Never comments on the user's code. Invoke as /lt-ref [N] (e.g. /lt-ref 123); with no N it picks the open task that fits (lt-issue-discovery) and asks if several do.
 argument-hint: "[N]"
 ---
 
@@ -34,8 +34,8 @@ Part of the `lt-*` set: `/lt-init` → `/lt-stat start` → solve → [`/lt-ref`
 - **`N` given** → zero-pad to 4 digits and look for `test/leetcode/I####*.kt` (`find test/leetcode -maxdepth 1 -name
   'I####*.kt'`). If none, **stop with an error**: there is no open task for N (suggest `/lt-init N`). Do not fall back
   to a closed copy.
-- **No `N`** → list root `I[0-9][0-9][0-9][0-9]*.kt` files. Exactly one → that is the target. Zero or several → **stop
-  with an error** and list the candidates (or say there are none); ask the user to pass N.
+- **No `N`** → pick the task with `lt-issue-discovery`: follow its *Picking a task* steps
+  (`.claude/skills/lt-issue-discovery/SKILL.md`) with `--for lt-ref`.
 - Before editing, save a backup in the scratchpad directory (`cp <file> <scratchpad>/<name>.orig`) — step 6 diffs
   against it.
 

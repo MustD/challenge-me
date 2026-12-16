@@ -2,8 +2,8 @@
 context: fork
 model: sonnet
 name: lt-close
-description: File a finished open LeetCode task into its category. Refuses while an lt-stat attempt is open, picks the category (existing closed copy, else inferred from LeetCode tags + technique; the argument overrides), deletes any old closed copy, moves the file, sets the package, adds DSL imports and runs its test. Invoke as /lt-close N [category] (e.g. /lt-close 3964 or /lt-close 3964 intervals).
-argument-hint: N [category]
+description: File a finished open LeetCode task into its category. Refuses while an lt-stat attempt is open, picks the category (existing closed copy, else inferred from LeetCode tags + technique; the argument overrides), deletes any old closed copy, moves the file, sets the package, adds DSL imports and runs its test. Invoke as /lt-close [N] [category] (e.g. /lt-close 3964 or /lt-close 3964 intervals); without N it picks the open task that fits (lt-issue-discovery) and asks if several do.
+argument-hint: "[N] [category]"
 ---
 
 # lt-close
@@ -17,7 +17,10 @@ Part of the `lt-*` set: `/lt-init` → `/lt-stat start` → solve → [`/lt-ref`
 
 ## Rules
 
-- `N` is **required**; `category` is optional. Missing `N` → error with the usage.
+- `N` and `category` are both optional. A token of digits is `N`; any other token is `category`.
+- **No `N`** → pick the task with `lt-issue-discovery`: follow its *Picking a task* steps
+  (`.claude/skills/lt-issue-discovery/SKILL.md`) with `--for lt-close`. The discovery skill only picks tasks with no
+  attempt running; the gate in step 1 still applies.
 - **No git writes.** Never `git add`, `git mv`, `git rm` or commit — use plain `mv` / `rm`. `git diff --cached` must be
   the same before and after.
 - **Other root files are untouched.** Only the one open task for N moves.
@@ -26,7 +29,8 @@ Part of the `lt-*` set: `/lt-init` → `/lt-stat start` → solve → [`/lt-ref`
 
 ### 1. Locate and gate
 
-- Zero-pad N to 4 digits; the target is `find test/leetcode -maxdepth 1 -name 'I####*.kt'`. None → **stop with an
+- Zero-pad N (given or picked) to 4 digits; the target is `find test/leetcode -maxdepth 1 -name 'I####*.kt'`. None →
+  **stop with an
   error** (nothing open for N). More than one → error listing them.
 - If the file contains a `// lt-stat {` line, **stop with the error "run `/lt-stat stop N` first"** and change nothing.
   A task without any stat-comment (stats are opt-in) closes normally.

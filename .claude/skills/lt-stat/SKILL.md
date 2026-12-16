@@ -1,8 +1,8 @@
 ---
 model: sonnet
 name: lt-stat
-description: Time and log one attempt at an open LeetCode task. /lt-stat start N [fn] inserts a stat-comment above the attempt's function; /lt-stat stop N asks for any blank self-reported fields, computes the rest (tests, ref-used, checked, optimal, difficulty, category, attempt), appends one line to .stats/leetcode.jsonl and removes the stat-comment. Stats are opt-in. Invoke as /lt-stat start 3964 or /lt-stat stop 3964.
-argument-hint: "start N [fn] | stop N"
+description: Time and log one attempt at an open LeetCode task. /lt-stat start [N] [fn] inserts a stat-comment above the attempt's function; /lt-stat stop [N] asks for any blank self-reported fields, computes the rest (tests, ref-used, checked, optimal, difficulty, category, attempt), appends one line to .stats/leetcode.jsonl and removes the stat-comment. Stats are opt-in. Invoke as /lt-stat start 3964 or /lt-stat stop 3964; without N it picks the open task that fits (lt-issue-discovery) and asks if several do.
+argument-hint: "start [N] [fn] | stop [N]"
 ---
 
 # lt-stat
@@ -16,12 +16,16 @@ Part of the `lt-*` set: `/lt-init` → `/lt-stat start` → solve → [`/lt-ref`
 
 ## Arguments
 
-`$ARGUMENTS` is `start N [fn]` or `stop N`. `N` is **required** (the LeetCode number). Anything else → stop with an
-error showing the usage.
+`$ARGUMENTS` is `start [N] [fn]` or `stop [N]`. `N` is the LeetCode number: a token of digits is `N`, any other token
+after `start` is `fn`. Anything else → stop with an error showing the usage.
+
+**No `N`** → pick the task with `lt-issue-discovery`: follow its *Picking a task* steps
+(`.claude/skills/lt-issue-discovery/SKILL.md`) with `--for lt-stat-start` or `--for lt-stat-stop`. With `start` and an
+`fn` but no `N`, keep only the fitting tasks whose file defines `fun <fn>(` (grep). If none is left, say so and stop.
 
 ## Rules
 
-- **Root files only.** The target is the open task `test/leetcode/I####*.kt` (N zero-padded to 4,
+- **Root files only.** The target is the open task `test/leetcode/I####*.kt` (N given or picked, zero-padded to 4,
   `find test/leetcode -maxdepth 1 -name 'I####*.kt'`). None → **stop with an error** (suggest `/lt-init N`). Never touch
   closed copies under `test/leetcode/<category>/`.
 - **User function** = any solution function in `Solution` except `referenceSolution*`.

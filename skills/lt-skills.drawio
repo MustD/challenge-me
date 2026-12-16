@@ -4,205 +4,234 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="kUE-3keEhr7dt8IIASM3-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="lt-issue-discovery" vertex="1">
+
+        <!-- lt-issue-discovery: separate skill, not part of the wizard -->
+        <mxCell id="disc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="lt-issue-discovery" vertex="1">
           <mxGeometry height="80" width="160" x="80" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-2" parent="1" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;lt-issue-discovery&lt;/h1&gt;&lt;p&gt;- gets open issue list to choose from&lt;/p&gt;&lt;p&gt;- discover all open issue by script&lt;/p&gt;&lt;p&gt;- mainly used by another skill to get issue to work with - provide list of open issues&lt;/p&gt;&lt;p&gt;- discover issue properties like: lt-stat started, ref used, no user code, etc&lt;/p&gt;" vertex="1">
-          <mxGeometry height="160" width="300" x="280" y="40" as="geometry" />
+        <mxCell id="disc-text" parent="1" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;lt-issue-discovery&lt;/h1&gt;&lt;p&gt;- separate skill; lists open tasks (root test/leetcode/I####*.kt) by script&lt;/p&gt;&lt;p&gt;- used by lt-ref, lt-check, lt-stat and lt-close when N is omitted: picks the open task whose status fits the skill (fit rules in discover.py), asks the user if several fit&lt;/p&gt;&lt;p&gt;- NOT used by /lt: the wizard always gets N from the user&lt;/p&gt;&lt;p&gt;- reports per-task properties: lt-stat started, ref used, user code present, lt-check done, etc.&lt;/p&gt;" vertex="1">
+          <mxGeometry height="200" width="420" x="280" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-14" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="\lt - wizzard" vertex="1">
-          <mxGeometry height="1780" width="880" x="-80" y="280" as="geometry" />
+
+        <!-- wizard swimlane -->
+        <mxCell id="lane" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="/lt N — wizard" vertex="1">
+          <mxGeometry height="1880" width="1120" x="-80" y="280" as="geometry" />
         </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-16" edge="1" parent="kUE-3keEhr7dt8IIASM3-14" source="kUE-3keEhr7dt8IIASM3-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="kUE-3keEhr7dt8IIASM3-18">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="600" y="140" />
-              <mxPoint x="600" y="140" />
-            </Array>
-            <mxPoint x="640" y="120" as="targetPoint" />
-          </mxGeometry>
+
+        <mxCell id="notes" parent="lane" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;notes&lt;/h1&gt;&lt;p&gt;- N is always required: /lt N&lt;/p&gt;&lt;p&gt;- on every step (incl. 'pause' at wait steps) the user may cancel the wizard; all artifacts stay as they are. No resume: carry on with the individual lt-* skills&lt;/p&gt;&lt;p&gt;- replace = delete the open root task file (an open lt-stat attempt is discarded, nothing logged), then lt-init&lt;/p&gt;&lt;p&gt;- lt-ref inside an attempt keeps it open, so lt-stat stop later logs ref-used=true&lt;/p&gt;" vertex="1">
+          <mxGeometry height="320" width="380" x="20" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-23" edge="1" parent="kUE-3keEhr7dt8IIASM3-14" source="kUE-3keEhr7dt8IIASM3-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="kUE-3keEhr7dt8IIASM3-21">
+
+        <!-- ===== nodes ===== -->
+        <mxCell id="start" parent="lane" style="ellipse;whiteSpace=wrap;html=1;" value="/lt N" vertex="1">
+          <mxGeometry height="40" width="120" x="460" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="d-exists" parent="lane" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="open task N exists?" vertex="1">
+          <mxGeometry height="80" width="160" x="440" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ask-replace" parent="lane" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="ask user:&lt;br&gt;cancel / replace" vertex="1">
+          <mxGeometry height="80" width="160" x="680" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="end-cancel" parent="lane" style="ellipse;whiteSpace=wrap;html=1;" value="end" vertex="1">
+          <mxGeometry height="40" width="120" x="920" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="init" parent="lane" style="rounded=0;whiteSpace=wrap;html=1;" value="lt-init N" vertex="1">
+          <mxGeometry height="80" width="160" x="440" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="d-ready" parent="lane" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="ready to start?" vertex="1">
+          <mxGeometry height="80" width="160" x="440" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="d-offer" parent="lane" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="prepare reference?&lt;br&gt;(interview prep)" vertex="1">
+          <mxGeometry height="80" width="160" x="680" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="ref-int" parent="lane" style="rounded=0;whiteSpace=wrap;html=1;" value="lt-ref N" vertex="1">
+          <mxGeometry height="80" width="160" x="900" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="end-offer-no" parent="lane" style="ellipse;whiteSpace=wrap;html=1;" value="end&lt;br&gt;(task stays open)" vertex="1">
+          <mxGeometry height="40" width="120" x="700" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="end-offer-yes" parent="lane" style="ellipse;whiteSpace=wrap;html=1;" value="end&lt;br&gt;(task stays open)" vertex="1">
+          <mxGeometry height="40" width="120" x="920" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="stat-start" parent="lane" style="rounded=0;whiteSpace=wrap;html=1;" value="lt-stat start N" vertex="1">
+          <mxGeometry height="80" width="160" x="440" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="wait-an" parent="lane" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="wait: idea found?&lt;br&gt;(done / gave up / pause)" vertex="1">
+          <mxGeometry height="80" width="160" x="440" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="ask-cx" parent="lane" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="ask solution complexity;&lt;br&gt;auto-fill analysis time if blank" vertex="1">
+          <mxGeometry height="80" width="160" x="440" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="tell" parent="lane" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="tell user to start implementation" vertex="1">
+          <mxGeometry height="80" width="160" x="440" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="ref-mid" parent="lane" style="rounded=0;whiteSpace=wrap;html=1;" value="lt-ref N" vertex="1">
+          <mxGeometry height="80" width="160" x="220" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="wait-impl" parent="lane" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="wait: implementation finished?&lt;br&gt;(done / gave up / pause)" vertex="1">
+          <mxGeometry height="80" width="160" x="440" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="d-refp" parent="lane" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="reference already present?" vertex="1">
+          <mxGeometry height="80" width="160" x="220" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="stop-gu" parent="lane" style="rounded=0;whiteSpace=wrap;html=1;" value="lt-stat stop N&lt;br&gt;(self-result: gave up)" vertex="1">
+          <mxGeometry height="80" width="160" x="0" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="end-gu" parent="lane" style="ellipse;whiteSpace=wrap;html=1;" value="end&lt;br&gt;(task stays open)" vertex="1">
+          <mxGeometry height="40" width="120" x="20" y="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="fill-impl" parent="lane" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="auto-fill implementation time if blank" vertex="1">
+          <mxGeometry height="80" width="160" x="440" y="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="check" parent="lane" style="rounded=0;whiteSpace=wrap;html=1;" value="lt-check N" vertex="1">
+          <mxGeometry height="80" width="160" x="440" y="1200" as="geometry" />
+        </mxCell>
+        <mxCell id="d-pass" parent="lane" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="check passed?" vertex="1">
+          <mxGeometry height="80" width="160" x="440" y="1320" as="geometry" />
+        </mxCell>
+        <mxCell id="ask-fail" parent="lane" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="ask user: fix / ref / stop&lt;br&gt;(ref only if no reference yet)" vertex="1">
+          <mxGeometry height="80" width="160" x="680" y="1320" as="geometry" />
+        </mxCell>
+        <mxCell id="ref-fail" parent="lane" style="rounded=0;whiteSpace=wrap;html=1;" value="lt-ref N" vertex="1">
+          <mxGeometry height="80" width="160" x="900" y="1320" as="geometry" />
+        </mxCell>
+        <mxCell id="stop-partial" parent="lane" style="rounded=0;whiteSpace=wrap;html=1;" value="lt-stat stop N&lt;br&gt;(self-result: partial)" vertex="1">
+          <mxGeometry height="80" width="160" x="680" y="1440" as="geometry" />
+        </mxCell>
+        <mxCell id="end-partial" parent="lane" style="ellipse;whiteSpace=wrap;html=1;" value="end&lt;br&gt;(task stays open)" vertex="1">
+          <mxGeometry height="40" width="120" x="700" y="1560" as="geometry" />
+        </mxCell>
+        <mxCell id="stop-ok" parent="lane" style="rounded=0;whiteSpace=wrap;html=1;" value="lt-stat stop N&lt;br&gt;(self-result prefilled: done)" vertex="1">
+          <mxGeometry height="80" width="160" x="440" y="1440" as="geometry" />
+        </mxCell>
+        <mxCell id="ref-end" parent="lane" style="rounded=0;whiteSpace=wrap;html=1;" value="lt-ref N&lt;br&gt;(skip if reference already present)" vertex="1">
+          <mxGeometry height="80" width="160" x="440" y="1560" as="geometry" />
+        </mxCell>
+        <mxCell id="close" parent="lane" style="rounded=0;whiteSpace=wrap;html=1;" value="lt-close N" vertex="1">
+          <mxGeometry height="80" width="160" x="440" y="1680" as="geometry" />
+        </mxCell>
+        <mxCell id="end-ok" parent="lane" style="ellipse;whiteSpace=wrap;html=1;" value="end&lt;br&gt;(task closed)" vertex="1">
+          <mxGeometry height="40" width="120" x="460" y="1800" as="geometry" />
+        </mxCell>
+
+        <!-- ===== edges ===== -->
+        <mxCell id="e-start" edge="1" parent="lane" source="start" target="d-exists" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-3" parent="kUE-3keEhr7dt8IIASM3-14" style="rounded=0;whiteSpace=wrap;html=1;" value="lt-init" vertex="1">
-          <mxGeometry height="80" width="160" x="400" y="80" as="geometry" />
-        </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-19" edge="1" parent="kUE-3keEhr7dt8IIASM3-14" source="kUE-3keEhr7dt8IIASM3-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="kUE-3keEhr7dt8IIASM3-3" value="">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="600" y="100" />
-              <mxPoint x="600" y="100" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-18" parent="kUE-3keEhr7dt8IIASM3-14" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="ask user number - N" vertex="1">
-          <mxGeometry height="80" width="160" x="640" y="80" as="geometry" />
-        </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-21" parent="kUE-3keEhr7dt8IIASM3-14" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="ready to start?" vertex="1">
-          <mxGeometry height="80" width="160" x="400" y="200" as="geometry" />
-        </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-36" edge="1" parent="kUE-3keEhr7dt8IIASM3-14" source="kUE-3keEhr7dt8IIASM3-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="kUE-3keEhr7dt8IIASM3-35">
+        <mxCell id="e-exists-no" edge="1" parent="lane" source="d-exists" target="init" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="no">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-5" parent="kUE-3keEhr7dt8IIASM3-14" style="rounded=0;whiteSpace=wrap;html=1;" value="lt-check N" vertex="1">
-          <mxGeometry height="80" width="160" x="400" y="920" as="geometry" />
-        </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-31" edge="1" parent="kUE-3keEhr7dt8IIASM3-14" source="kUE-3keEhr7dt8IIASM3-25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="kUE-3keEhr7dt8IIASM3-26">
+        <mxCell id="e-exists-yes" edge="1" parent="lane" source="d-exists" target="ask-replace" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="yes">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-25" parent="kUE-3keEhr7dt8IIASM3-14" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="ask user complexity&lt;br&gt;(fill analysis time automatically if not set in file)" vertex="1">
-          <mxGeometry height="80" width="160" x="400" y="440" as="geometry" />
-        </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-29" edge="1" parent="kUE-3keEhr7dt8IIASM3-14" source="kUE-3keEhr7dt8IIASM3-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="kUE-3keEhr7dt8IIASM3-32">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="600" y="600" />
-              <mxPoint x="600" y="720" />
-            </Array>
-            <mxPoint x="630" y="770" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-47" edge="1" parent="kUE-3keEhr7dt8IIASM3-14" source="kUE-3keEhr7dt8IIASM3-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="kUE-3keEhr7dt8IIASM3-46">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="290" y="600" />
-              <mxPoint x="290" y="600" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-26" parent="kUE-3keEhr7dt8IIASM3-14" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="user answered/filled&amp;nbsp;&lt;br&gt;analysis time and complexity" vertex="1">
-          <mxGeometry height="80" width="160" x="400" y="560" as="geometry" />
-        </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-39" edge="1" parent="kUE-3keEhr7dt8IIASM3-14" source="kUE-3keEhr7dt8IIASM3-32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="kUE-3keEhr7dt8IIASM3-33">
+        <mxCell id="e-cancel" edge="1" parent="lane" source="ask-replace" target="end-cancel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="cancel">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-32" parent="kUE-3keEhr7dt8IIASM3-14" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="tell user to start implementation" vertex="1">
-          <mxGeometry height="80" width="160" x="400" y="680" as="geometry" />
-        </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-34" edge="1" parent="kUE-3keEhr7dt8IIASM3-14" source="kUE-3keEhr7dt8IIASM3-33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="kUE-3keEhr7dt8IIASM3-5">
+        <mxCell id="e-replace" edge="1" parent="lane" source="ask-replace" target="init" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="replace:&lt;br&gt;delete root file">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="600" y="840" />
-              <mxPoint x="600" y="960" />
+              <mxPoint x="760" y="280" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-41" edge="1" parent="kUE-3keEhr7dt8IIASM3-14" source="kUE-3keEhr7dt8IIASM3-33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="kUE-3keEhr7dt8IIASM3-40">
+        <mxCell id="e-init" edge="1" parent="lane" source="init" target="d-ready" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-33" parent="kUE-3keEhr7dt8IIASM3-14" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="user finished implementaion?" vertex="1">
-          <mxGeometry height="80" width="160" x="400" y="800" as="geometry" />
-        </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-35" parent="kUE-3keEhr7dt8IIASM3-14" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="check passed&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="80" width="160" x="400" y="1040" as="geometry" />
-        </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-6" parent="kUE-3keEhr7dt8IIASM3-14" style="rounded=0;whiteSpace=wrap;html=1;" value="lt-stat stop N" vertex="1">
-          <mxGeometry height="80" width="160" x="400" y="1160" as="geometry" />
-        </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-37" edge="1" parent="kUE-3keEhr7dt8IIASM3-14" source="kUE-3keEhr7dt8IIASM3-35" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="kUE-3keEhr7dt8IIASM3-6">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="600" y="1080" />
-              <mxPoint x="600" y="1200" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-55" edge="1" parent="kUE-3keEhr7dt8IIASM3-14" source="kUE-3keEhr7dt8IIASM3-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="kUE-3keEhr7dt8IIASM3-52">
+        <mxCell id="e-ready-yes" edge="1" parent="lane" source="d-ready" target="stat-start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="yes">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-7" parent="kUE-3keEhr7dt8IIASM3-14" style="rounded=0;whiteSpace=wrap;html=1;" value="lt-ref N" vertex="1">
-          <mxGeometry height="80" width="160" x="400" y="1280" as="geometry" />
-        </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-12" edge="1" parent="kUE-3keEhr7dt8IIASM3-14" source="kUE-3keEhr7dt8IIASM3-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="kUE-3keEhr7dt8IIASM3-7">
+        <mxCell id="e-ready-no" edge="1" parent="lane" source="d-ready" target="d-offer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="no">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-42" edge="1" parent="kUE-3keEhr7dt8IIASM3-14" source="kUE-3keEhr7dt8IIASM3-40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="kUE-3keEhr7dt8IIASM3-7">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="360" y="1320" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-40" parent="kUE-3keEhr7dt8IIASM3-14" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="user gave up" vertex="1">
-          <mxGeometry height="80" width="160" x="200" y="920" as="geometry" />
-        </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-45" edge="1" parent="kUE-3keEhr7dt8IIASM3-14" source="kUE-3keEhr7dt8IIASM3-44" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="kUE-3keEhr7dt8IIASM3-33">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="400" y="800" />
-              <mxPoint x="400" y="800" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-44" parent="kUE-3keEhr7dt8IIASM3-14" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="wait for user to finish" vertex="1">
-          <mxGeometry height="80" width="160" x="80" y="760" as="geometry" />
-        </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-43" edge="1" parent="kUE-3keEhr7dt8IIASM3-14" source="kUE-3keEhr7dt8IIASM3-40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="kUE-3keEhr7dt8IIASM3-44">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="160" y="760" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-48" edge="1" parent="kUE-3keEhr7dt8IIASM3-14" source="kUE-3keEhr7dt8IIASM3-46" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="kUE-3keEhr7dt8IIASM3-32">
+        <mxCell id="e-offer-yes" edge="1" parent="lane" source="d-offer" target="ref-int" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="yes">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-50" edge="1" parent="kUE-3keEhr7dt8IIASM3-14" source="kUE-3keEhr7dt8IIASM3-46" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="kUE-3keEhr7dt8IIASM3-49">
+        <mxCell id="e-offer-no" edge="1" parent="lane" source="d-offer" target="end-offer-no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="no">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-46" parent="kUE-3keEhr7dt8IIASM3-14" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="user gave up" vertex="1">
-          <mxGeometry height="80" width="160" x="200" y="680" as="geometry" />
-        </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-51" edge="1" parent="kUE-3keEhr7dt8IIASM3-14" source="kUE-3keEhr7dt8IIASM3-49" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="kUE-3keEhr7dt8IIASM3-26">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="370" y="560" />
-              <mxPoint x="370" y="560" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-49" parent="kUE-3keEhr7dt8IIASM3-14" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="wait for user to finish" vertex="1">
-          <mxGeometry height="80" width="160" x="80" y="520" as="geometry" />
-        </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-30" edge="1" parent="kUE-3keEhr7dt8IIASM3-14" source="kUE-3keEhr7dt8IIASM3-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="kUE-3keEhr7dt8IIASM3-25">
+        <mxCell id="e-ref-int" edge="1" parent="lane" source="ref-int" target="end-offer-yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-4" parent="kUE-3keEhr7dt8IIASM3-14" style="rounded=0;whiteSpace=wrap;html=1;" value="lt-stat start N" vertex="1">
-          <mxGeometry height="80" width="160" x="400" y="320" as="geometry" />
+        <mxCell id="e-stat-start" edge="1" parent="lane" source="stat-start" target="wait-an" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-24" edge="1" parent="kUE-3keEhr7dt8IIASM3-14" source="kUE-3keEhr7dt8IIASM3-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="kUE-3keEhr7dt8IIASM3-4">
+        <mxCell id="e-an-done" edge="1" parent="lane" source="wait-an" target="ask-cx" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="done">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-an-gu" edge="1" parent="lane" source="wait-an" target="ref-mid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="gave up">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="600" y="240" />
-              <mxPoint x="600" y="360" />
-            </Array>
-            <mxPoint x="770" y="240" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-53" edge="1" parent="kUE-3keEhr7dt8IIASM3-14" source="kUE-3keEhr7dt8IIASM3-52" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="kUE-3keEhr7dt8IIASM3-8">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="600" y="1440" />
-              <mxPoint x="600" y="1560" />
-            </Array>
-            <mxPoint x="580" y="1470" as="sourcePoint" />
-            <mxPoint x="680" y="1440" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-54" edge="1" parent="kUE-3keEhr7dt8IIASM3-14" source="kUE-3keEhr7dt8IIASM3-52" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="kUE-3keEhr7dt8IIASM3-44">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="120" y="1440" />
+              <mxPoint x="300" y="640" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-52" parent="kUE-3keEhr7dt8IIASM3-14" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="user solution exist" vertex="1">
-          <mxGeometry height="80" width="160" x="400" y="1400" as="geometry" />
+        <mxCell id="e-cx" edge="1" parent="lane" source="ask-cx" target="tell" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-8" parent="kUE-3keEhr7dt8IIASM3-14" style="rounded=0;whiteSpace=wrap;html=1;" value="lt-close N" vertex="1">
-          <mxGeometry height="80" width="160" x="400" y="1520" as="geometry" />
+        <mxCell id="e-ref-mid" edge="1" parent="lane" source="ref-mid" target="tell" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="kUE-3keEhr7dt8IIASM3-56" parent="kUE-3keEhr7dt8IIASM3-14" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;notes&lt;/h1&gt;&lt;p&gt;on every step user may cancel wizard, all artifacts stays as they are (user fill figure out what to do with them)&lt;/p&gt;" vertex="1">
-          <mxGeometry height="120" width="240" x="40" y="80" as="geometry" />
+        <mxCell id="e-tell" edge="1" parent="lane" source="tell" target="wait-impl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-impl-done" edge="1" parent="lane" source="wait-impl" target="fill-impl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="done">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-impl-gu" edge="1" parent="lane" source="wait-impl" target="d-refp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="gave up">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-refp-no" edge="1" parent="lane" source="d-refp" target="ref-mid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="no">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-refp-yes" edge="1" parent="lane" source="d-refp" target="stop-gu" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-stop-gu" edge="1" parent="lane" source="stop-gu" target="end-gu" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-fill-impl" edge="1" parent="lane" source="fill-impl" target="check" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-check" edge="1" parent="lane" source="check" target="d-pass" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-pass-yes" edge="1" parent="lane" source="d-pass" target="stop-ok" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-pass-no" edge="1" parent="lane" source="d-pass" target="ask-fail" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="no">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-fail-fix" edge="1" parent="lane" source="ask-fail" target="wait-impl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" value="fix">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="1020" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-fail-ref" edge="1" parent="lane" source="ask-fail" target="ref-fail" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="ref">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-ref-fail" edge="1" parent="lane" source="ref-fail" target="wait-impl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="980" y="980" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-fail-stop" edge="1" parent="lane" source="ask-fail" target="stop-partial" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="stop">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-stop-partial" edge="1" parent="lane" source="stop-partial" target="end-partial" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-stop-ok" edge="1" parent="lane" source="stop-ok" target="ref-end" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-ref-end" edge="1" parent="lane" source="ref-end" target="close" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-close" edge="1" parent="lane" source="close" target="end-ok" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
