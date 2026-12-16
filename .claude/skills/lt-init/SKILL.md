@@ -38,14 +38,21 @@ Part of the `lt-*` set: `/lt-init` → `/lt-stat start` → solve → [`/lt-ref`
   copy exists"** — never its path or category (that would leak the category). Then continue and create the
   root file anyway; leave the closed copy untouched (`/lt-close` replaces it later).
 
-### 2. Identify the problem accurately (WebSearch — do NOT guess)
+### 2. Identify the problem accurately (fetch it — do NOT guess)
 
-- Use WebSearch/WebFetch to find LeetCode problem #N: its exact **title**, **slug**, **statement**, **constraints**,
-  **function signature**, follow-up (if any), and the **worked examples**. The number alone is not enough.
-- From the official signature, work out:
+- Run `python3 .claude/skills/lt-init/leetcode.py problem N`. It queries LeetCode's GraphQL API and prints JSON with
+  the exact `title`, `slug`, `url`, `method`, `kotlin_snippet` (the official Kotlin signature), `statement`,
+  `constraints`, `follow_up` and `examples` (`args` per parameter + `output`, plus the raw `examples_text`). It never
+  requests difficulty, tags or hints, so they can't leak — prefer it over WebSearch for that reason too.
+- **It fails** (`{"error": …}`: paid-only, network, unknown number) → fall back to WebSearch/WebFetch for the same
+  fields. The number alone is not enough; ignore the difficulty, tags and hints you see on those pages.
+- An example with `output: null` means the parser missed it — read it from `examples_text`.
+- **`design_class: true`** ("implement the `LRUCache` class") — the `ProblemTest` harness models one function, not a
+  constructor plus a call sequence. Stop and tell the user, rather than forcing a lossy signature.
+- From `kotlin_snippet`, take:
   - the **camelCase method name** (e.g. `mergeAlternately`) — used for both the file name and the stub function.
-  - the **argument types** and **return type**, mapped to the harness's supported types (step 4).
-- Ignore the difficulty, tags and hints you see on the page — they must not reach the file or the chat.
+  - the **argument types** and **return type** — already Kotlin types; check them against the harness's supported
+    types (step 4).
 
 ### 3. Create the file
 

@@ -9,16 +9,14 @@ argument-hint: N
 Drives one task from scaffold to close by calling the other `lt-*` skills in order and asking the user at each decision
 point. The wizard does no solving, checking or filing itself: each step is the existing skill, invoked with the Skill
 tool (`lt-init`, `lt-stat`, `lt-ref`, `lt-check`, `lt-close`, argument `N` or `start N` / `stop N`). The flow is drawn
-in
-`skills/lt-skills.drawio`; keep the two in sync.
+in `skills/lt-skills.drawio`; keep the two in sync.
 
 This skill runs **inline** (no fork): it has to ask questions and wait for the user.
 
 ## Arguments
 
 `$ARGUMENTS` is `N`, the LeetCode number — **required**. Missing or not a number → stop with the usage `/lt N`. The
-wizard
-never picks a task by itself.
+wizard never picks a task by itself.
 
 ## Rules
 
@@ -133,11 +131,9 @@ alone.
 ### 9. Finish
 
 1. Set `self-result` to `done`, invoke `lt-stat` with `stop N` (it asks for any still-blank fields and reports the
-   logged
-   line — the spoiler rule ends here).
+   logged line — the spoiler rule ends here).
 2. **No reference yet** → invoke `lt-ref` with `N`, so the user can compare their solution with the reference. Skip it
-   if
-   one is present.
+   if one is present.
 3. Invoke `lt-close` with `N`.
 4. End with a short recap: the logged attempt (tests, time, self-result), where the file was filed, and that nothing was
    staged or committed.

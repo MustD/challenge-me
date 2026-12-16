@@ -41,7 +41,8 @@ Part of the `lt-*` set: `/lt-init` → `/lt-stat start` → solve → [`/lt-ref`
 
 ### 2. Identify the problem accurately
 
-- Confirm the real problem name, statement, constraints and examples for N. If unsure, use WebSearch/WebFetch — do
+- Confirm the real problem name, statement, constraints and examples for N with
+  `python3 .claude/skills/lt-init/leetcode.py problem N` (WebSearch/WebFetch only if it prints an `error`) — do
   **not** guess from the number alone. Cross-check against the `typealias` and `cases` in the file.
 - **User functions** = every solution function in `Solution` except `referenceSolution*`. Note which exist and which
   `check(...)` currently wires in. Read them only to the extent needed for wiring — they are not analyzed.

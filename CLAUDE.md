@@ -242,6 +242,9 @@ Wizard:       /lt N — runs the solo flow in one conversation, asking at each s
   `/lt-ref`, `/lt-check`, `/lt-stat` and `/lt-close` accept no `N`: then `/lt-issue-discovery` (script
   `.claude/skills/lt-issue-discovery/discover.py`) picks the open task whose status fits that skill and asks
   if several fit. `/lt-init` and `/lt` always need `N`.
+- Problem data comes from `.claude/skills/lt-init/leetcode.py` (LeetCode GraphQL): `problem N` gives the statement,
+  examples and Kotlin signature and never fetches difficulty/tags (spoiler-safe); `meta N|slug` gives difficulty and
+  tags, used only by `/lt-stat stop` and `/lt-close`. WebSearch is the fallback (paid-only problems, network errors).
 - `/lt-stat start|stop` is opt-in timing: a `// lt-stat { … }` comment above the attempt's function while it runs,
   then one JSON line per attempt in `.stats/leetcode.jsonl` (gitignored, no backup).
 - None of the skills stage or commit, and none reveal difficulty, tags or category before `/lt-stat stop`.

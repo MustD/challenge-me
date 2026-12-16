@@ -90,18 +90,18 @@ The block runs from the line `// lt-stat {` to the next line that is just `// }`
 
 ### 3. Compute the fields
 
-| Field        | How                                                                                                                                                 |
-|--------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
-| `stopped-at` | Now.                                                                                                                                                |
-| `n`, `title` | N as a number; the title from the file's header KDoc (`<N>. <Title>  (url)`).                                                                       |
-| `fn`         | The attempt's function name.                                                                                                                        |
-| `tests`      | See below: `pass x/y`, `fail x/y` or `compile error`.                                                                                               |
-| `ref-used`   | `true` if any `fun referenceSolution*` exists in the file.                                                                                          |
-| `checked`    | `true` if an `(lt-check)` KDoc sits between the block and the function.                                                                             |
-| `optimal`    | The `O(…) / O(…)` bound from a `referenceSolution*` KDoc's Complexity, else from the `(lt-check)` KDoc's `Optimal:` line; `null` if neither exists. |
-| `difficulty` | Fetched from LeetCode now (query below).                                                                                                            |
-| `category`   | Inferred now, with the `lt-close` rule (below). `lt-close` may still pick a different one.                                                          |
-| `attempt`    | 1 + the number of existing lines in `.stats/leetcode.jsonl` with this `n` (`0` lines if the file is missing).                                       |
+| Field        | How                                                                                                                                                       |
+|--------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `stopped-at` | Now.                                                                                                                                                      |
+| `n`, `title` | N as a number; the title from the file's header KDoc (`<N>. <Title>  (url)`).                                                                             |
+| `fn`         | The attempt's function name.                                                                                                                              |
+| `tests`      | See below: `pass x/y`, `fail x/y` or `compile error`.                                                                                                     |
+| `ref-used`   | `true` if any `fun referenceSolution*` exists in the file.                                                                                                |
+| `checked`    | `true` if an `(lt-check)` KDoc sits between the block and the function.                                                                                   |
+| `optimal`    | The bound from a `referenceSolution*` KDoc's Complexity, else from the `(lt-check)` KDoc's `Optimal:` line; `null` if neither exists. Normalized (below). |
+| `difficulty` | Fetched from LeetCode now (query below).                                                                                                                  |
+| `category`   | Inferred now, with the `lt-close` rule (below). `lt-close` may still pick a different one.                                                                |
+| `attempt`    | 1 + the number of existing lines in `.stats/leetcode.jsonl` with this `n` (`0` lines if the file is missing).                                             |
 
 **`tests`** — measure the attempt's function alone:
 
@@ -113,14 +113,13 @@ The block runs from the line `// lt-stat {` to the next line that is just `// }`
       `.expectsAnyOf(` entries, ignoring commented-out lines).
 3. **Restore** the file from the backup and prove it with `cmp` — `check(...)` must be byte-identical afterwards.
 
-**Difficulty / tags** — the slug is in the header URL:
+**`optimal` normalization** — the log is compared across attempts, so write exactly `O(<time>) / O(<space>)`: drop
+words like `time`, `space`, `auxiliary`, keep the variables as the KDoc names them. `O(n log n) time / O(1) auxiliary
+space` → `O(n log n) / O(1)`.
 
-```bash
-curl -s https://leetcode.com/graphql -H 'Content-Type: application/json' \
-  -d '{"query":"query q($s:String!){question(titleSlug:$s){difficulty topicTags{name}}}","variables":{"s":"<slug>"}}'
-```
-
-If that fails, fall back to WebSearch; if still unknown, use `null` and say so.
+**Difficulty / tags** — `python3 .claude/skills/lt-init/leetcode.py meta <slug>` (slug from the header URL) prints
+`{"difficulty", "tags"}`. Don't print it before the line is written. If it prints an `error`, fall back to WebSearch;
+if still unknown, use `null` and say so.
 
 **Category rule** (shared with `lt-close`): the category of an existing closed copy
 (`find test/leetcode -mindepth 2 -name 'I####*.kt'`) if there is one; otherwise infer it from the LeetCode tags and the
@@ -135,8 +134,9 @@ technique of the solution, mapped onto the **existing** directories under `test/
   {"stopped-at": "2026-10-26 13:10", "n": 3964, "title": "Minimum Lights to Illuminate a Road", "fn": "minLights", "attempt": 1, "difficulty": "Medium", "category": "array_string", "started-at": "2026-10-26 12:00", "analysis": "5m", "solution-complexity": "count map, O(n) / O(1)", "implementation": "5m", "self-result": "done", "tests": "pass 14/14", "ref-used": false, "checked": true, "optimal": "O(n) / O(1)"}
   ```
 
-  Build it with `jq -cn --arg …` (or `python3 -c 'import json…'`) so quoting is always valid; then `tail -1` it and
-  check it parses.
+  Build it with `jq -cn --arg …` or Python `json.dumps(obj, ensure_ascii=False, separators=(',', ':'))` — compact,
+  no spaces after `:` / `,`, like the existing lines — so quoting is always valid; then `tail -1` it and check it
+  parses.
 - Delete the stat-comment lines from the file — **only** those lines. Verify with `diff <backup> <file>`: the only
   difference is the removed block. Then `mise run build` must pass.
 - `.stats/` is gitignored and has no backup — never truncate or rewrite the file, only append.

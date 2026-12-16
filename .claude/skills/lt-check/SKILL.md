@@ -46,8 +46,10 @@ Part of the `lt-*` set: `/lt-init` → `/lt-stat start` → solve → [`/lt-ref`
 
 ### 3. Confirm the problem and add the cases needed to really check it
 
-- Confirm the real problem (title, statement, constraints, examples) for N. If unsure, use WebSearch/WebFetch — don't
-  guess from the number. Cross-check against the `typealias` and `cases` already in the file.
+- Confirm the real problem (title, statement, constraints, examples) for N with
+  `python3 .claude/skills/lt-init/leetcode.py problem N` (WebSearch/WebFetch only if it prints an `error`) — don't
+  guess from the number. The constraints it returns are the source for the boundary cases below. Cross-check against
+  the `typealias` and `cases` already in the file.
 - **The target function (s)**: if a stat-comment exists, the function directly below it; otherwise the user functions
   wired into `check(...)` (analyze each, or say which one you focused on).
 - **Add cases before running the tests, regardless of whether you suspect a bug.** The official examples rarely

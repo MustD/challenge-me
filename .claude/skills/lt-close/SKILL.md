@@ -30,8 +30,7 @@ Part of the `lt-*` set: `/lt-init` → `/lt-stat start` → solve → [`/lt-ref`
 ### 1. Locate and gate
 
 - Zero-pad N (given or picked) to 4 digits; the target is `find test/leetcode -maxdepth 1 -name 'I####*.kt'`. None →
-  **stop with an
-  error** (nothing open for N). More than one → error listing them.
+  **stop with an error** (nothing open for N). More than one → error listing them.
 - If the file contains a `// lt-stat {` line, **stop with the error "run `/lt-stat stop N` first"** and change nothing.
   A task without any stat-comment (stats are opt-in) closes normally.
 - Record `git diff --cached --stat` so you can prove step 5 left it unchanged.
@@ -44,15 +43,10 @@ First match wins:
    error and list the valid ones. Never create a new category directory.
 2. The category of an existing closed copy: `find test/leetcode -mindepth 2 -name 'I####*.kt' -not -path '*/utils/*'`.
    If copies exist in several categories, use the most recently modified one's.
-3. Inferred: fetch the LeetCode topic tags (slug from the header URL),
-
-   ```bash
-   curl -s https://leetcode.com/graphql -H 'Content-Type: application/json' \
-     -d '{"query":"query q($s:String!){question(titleSlug:$s){topicTags{name}}}","variables":{"s":"<slug>"}}'
-   ```
-
-   then weigh them together with the technique the user's solution actually uses (the analysis/reference KDocs help),
-   and map onto the existing directories (`ls -d test/leetcode/*/`). The technique wins over a generic tag like
+3. Inferred: fetch the LeetCode topic tags with `python3 .claude/skills/lt-init/leetcode.py meta <slug>` (slug from
+   the header URL; WebSearch if it prints an `error`), then weigh them together with the technique the user's
+   solution actually uses (the analysis/reference KDocs help), and map onto the existing directories
+   (`ls -d test/leetcode/*/`). The technique wins over a generic tag like
    `Array`: a heap-based solution tagged `Array, Heap` goes to `heap`.
 
 Print the choice and why (argument / closed copy / inferred from tags + technique).
