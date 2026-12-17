@@ -47,3 +47,7 @@ bin/
 
 ### lt-stat attempt log (local only, no backup)
 /.stats/
+
+
+### drawio
+*.drawio.bkp
