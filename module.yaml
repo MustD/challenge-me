@@ -19,7 +19,7 @@ test-dependencies:
 settings:
   kotlin:
     version: 2.5.0
-    optIns: [ kotlin.uuid.ExperimentalUuidApi ]
+    optIns: [ kotlin.uuid.ExperimentalUuidApi, kotlin.ExperimentalStdlibApi, kotlin.concurrent.atomics.ExperimentalAtomicApi ]
   jvm:
     jdk:
       version: 25
